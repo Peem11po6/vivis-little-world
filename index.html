@@ -1,2 +1,71 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8edf2"><title>บ้านของวีวี่ ♡</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=portrait3"></head><body><header><div class="brand">🐾 <span>บ้านของวีวี่<small>โลกเล็ก ๆ ที่เต็มไปด้วยรัก</small></span></div><nav><button data-tab="home" class="selected">บ้านของวีวี่</button><button data-tab="letters">จดหมาย</button><button data-tab="profile">ผู้เล่น</button></nav></header><main><section id="home" class="tab active"><h1>วันนี้มาใช้เวลากับวีวี่กันนะ ♡</h1><p class="sub">ค่อย ๆ ใช้เวลาด้วยกันในบ้านแสนอบอุ่นของเรา</p><div class="columns"><article class="game"><div class="scene" id="scene"><div class="stars" aria-hidden="true"></div><div class="portrait" id="vivi" role="button" tabindex="0" aria-label="แตะวีวี่เพื่อลูบหัว"><img class="vivi-photo" width="1200" height="1600" style="display:block;max-width:100%;height:auto;object-fit:contain" src="./assets/vivi-original.jpg" alt="วีวี่ แมวขนฟูสีครีมทอง ตาสีเหลืองทอง" draggable="false"><b>วีวี่</b></div><div class="float" id="float"></div></div><div class="speech" id="speech">“วีวี่อยู่ตรงนี้เสมอ ในทุกความทรงจำที่เรามีให้กัน ♡”</div><div class="stats" id="stats"></div><p class="hint">ลองแตะตัววีวี่เพื่อเกาคางและลูบหัวได้นะ ♡</p></article><aside><article class="panel"><h2>กิจกรรมของวันนี้</h2><div class="actions" id="actions"></div></article><article class="panel"><h2>เสียงในบ้าน</h2><label><input type="checkbox" id="sfx" checked> เสียงกิจกรรม</label><label><input type="checkbox" id="music"> เพลงบรรยากาศ</label><label>ระดับเสียง <input type="range" id="volume" min="0" max="100" value="35"></label></article></aside></div></section><section id="letters" class="tab"><h1>จดหมายถึงวีวี่ 💌</h1><p class="sub">ทุกคำที่อยากบอก จะมีที่เก็บไว้อย่างดี</p><div class="columns"><article class="paper"><label>ชื่อผู้เขียน<input id="author" maxlength="60" placeholder="ชื่อของคุณ"></label><label>หัวข้อ<input id="subject" maxlength="120" placeholder="วันนี้มีเรื่องอยากเล่า..."></label><label>ข้อความ<textarea id="body" rows="7" maxlength="12000" placeholder="สวัสดีนะวีวี่ วันนี้คิดถึงหนูมากเลย..."></textarea></label><button id="save">เก็บจดหมายไว้ ♡</button><p id="notice" class="notice">บันทึกในเครื่องนี้ก่อน — เชื่อมฐานข้อมูลออนไลน์หลังตั้งค่า Supabase</p></article><article class="panel"><h2>กล่องจดหมาย</h2><input id="search" placeholder="ค้นหาจดหมาย..."><div id="letterList"></div></article></div></section><section id="profile" class="tab"><h1>ผู้เล่นของบ้านวีวี่</h1><p class="sub">สร้างโปรไฟล์แยกกันบนอุปกรณ์นี้</p><article class="panel"><label>เลือกผู้เล่น<select id="players"></select></label><label>ชื่อผู้เล่นใหม่<input id="newName" maxlength="32" placeholder="ชื่อของคุณ"></label><button id="addPlayer">เพิ่มผู้เล่น</button><p>ข้อมูลในเวอร์ชันนี้เก็บในเบราว์เซอร์นี้ ยังไม่ซิงก์ข้ามอุปกรณ์จนกว่าจะเชื่อม Supabase</p><button id="backup">ดาวน์โหลดข้อมูลสำรอง</button></article></section></main><footer>สร้างด้วยความรักให้วีวี่ ♡</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script src="./app.js"></script></body></html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8edf2">
+<title>บ้านของวีวี่ ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css?v=vivi4"></head><body>
+<header><div class="brand">🐾 <span>บ้านของวีวี่<small>โลกเล็ก ๆ ที่เต็มไปด้วยรัก</small></span></div>
+<nav><button data-tab="home" class="selected">บ้านของวีวี่</button><button data-tab="letters">จดหมาย</button><button data-tab="profile">ผู้เล่น</button></nav></header>
+<main>
+<p id="storageWarning" role="alert" hidden></p>
+<section id="home" class="tab active">
+<h1>วันนี้มาใช้เวลากับวีวี่กันนะ ♡</h1><p class="sub">ค่อย ๆ ใช้เวลาด้วยกันในบ้านแสนอบอุ่นของเรา</p><div class="columns">
+<article class="game"><div class="scene" id="scene"><div class="stars" aria-hidden="true"></div><div class="portrait" id="vivi" role="button" tabindex="0" aria-label="แตะวีวี่เพื่อลูบหัว"><img class="vivi-photo" width="1200" height="1600" style="display:block;max-width:100%;height:auto;object-fit:contain" src="./assets/vivi-original.jpg" alt="วีวี่ แมวขนฟูสีครีมทอง ตาสีเหลืองทอง" draggable="false"><b>วีวี่</b></div><div class="float" id="float"></div></div><div class="speech" id="speech">“วีวี่อยู่ตรงนี้เสมอ ในทุกความทรงจำที่เรามีให้กัน ♡”</div><div class="stats" id="stats"></div><p class="hint">ลองแตะตัววีวี่เพื่อเกาคางและลูบหัวได้นะ ♡</p></article>
+<aside><article class="panel"><h2>กิจกรรมของวันนี้</h2><div class="actions" id="actions"></div></article>
+<article class="panel"><h2>เสียงในบ้าน</h2><label><input type="checkbox" id="sfx" checked> เสียงกิจกรรม</label><label><input type="checkbox" id="music"> เพลงบรรยากาศ</label><label>ระดับเสียง <input type="range" id="volume" min="0" max="100" value="35"></label></article></aside></div></section>
+<section id="letters" class="tab">
+<h1>จดหมายถึงวีวี่ 💌</h1><p class="sub">กล่องจดหมายของ <b id="mailName"></b> · <span id="mailStatus"></span></p><div class="columns">
+<article class="paper"><label>ชื่อผู้เขียน<input id="author" maxlength="60" placeholder="ชื่อของคุณ"></label><label>หัวข้อ<input id="subject" maxlength="120" placeholder="วันนี้มีเรื่องอยากเล่า..."></label><label>ข้อความ<textarea id="body" rows="7" maxlength="12000" placeholder="สวัสดีนะวีวี่ วันนี้คิดถึงหนูมากเลย..."></textarea></label><button id="save">เก็บจดหมายไว้ ♡</button><p id="notice" class="notice" role="status"></p></article>
+<article class="panel"><h2>กล่องจดหมาย</h2><input id="search" aria-label="ค้นหาจดหมาย" placeholder="ค้นหาจดหมาย..."><div id="letterList"></div></article></div></section>
+<section id="profile" class="tab">
+  <h1>ผู้เล่นของบ้านวีวี่</h1>
+  <p class="sub">แต่ละคนมีกล่องจดหมายและความทรงจำของตัวเอง</p>
+  <div class="profiles">
+    <article class="panel">
+      <h2>ผู้เล่นในเครื่องนี้</h2>
+      <label>กำลังเล่นเป็น<select id="players"></select></label>
+      <form id="renameForm" class="inline">
+        <label>เปลี่ยนชื่อผู้เล่น<input id="rename" maxlength="32" required placeholder="ชื่อที่อยากให้วีวี่เรียก"></label>
+        <button>บันทึกชื่อ</button>
+      </form>
+      <form id="addForm" class="inline">
+        <label>สร้างผู้เล่นแยกอีกคน<input id="newName" maxlength="32" required placeholder="ชื่อผู้เล่นใหม่"></label>
+        <button id="addPlayer">เพิ่มผู้เล่น</button>
+      </form>
+      <p class="note">คนที่ใช้เบราว์เซอร์นี้เลือกดูโปรไฟล์ที่บันทึกไว้ได้ หากใช้เครื่องร่วมกัน ให้ออกจากระบบเมื่อเล่นเสร็จ</p>
+      <button id="backup">ดาวน์โหลดข้อมูลผู้เล่นนี้</button>
+    </article>
+    <article class="panel cloudPanel">
+      <h2>เล่นต่ออีกเครื่อง</h2>
+      <p id="syncStatus" role="status" aria-live="polite"></p>
+      <div id="localOptions">
+        <p>เปิดซิงก์เพื่อเก็บชื่อ ค่าสถานะ และจดหมายของผู้เล่นนี้ไว้ใน Supabase แล้วใช้รหัสส่วนตัวเปิดบนมือถือหรือคอมได้</p>
+        <button id="connect" class="primary">เปิดซิงก์ให้ผู้เล่นนี้</button>
+      </div>
+      <div id="linkedOptions" hidden>
+        <div class="buttonRow"><button id="syncNow" class="primary">ซิงก์ตอนนี้</button><button id="reveal" aria-expanded="false" aria-controls="keyBox">ดูรหัสส่วนตัว</button></div>
+        <div id="keyBox" hidden>
+          <label>รหัสส่วนตัวของผู้เล่นนี้<input id="code" readonly spellcheck="false" autocomplete="off"></label>
+          <button id="copy">คัดลอกรหัส</button>
+          <p class="warning">เก็บรหัสนี้ไว้เป็นความลับ ใครมีรหัสก็เปิดอ่านจดหมายและเล่นแทนได้ หากทำรหัสหายจะกู้คืนไม่ได้</p>
+        </div>
+        <p class="note">เปิดแท็บผู้เล่นบนเครื่องใหม่ แล้วใส่รหัสในช่องด้านล่าง บัญชีนี้จะอยู่ในเบราว์เซอร์จนกว่าจะออกจากระบบ</p>
+        <button id="logout">ออกจากระบบในเครื่องนี้</button>
+      </div>
+      <form id="joinForm">
+        <h3>มีรหัสจากอีกเครื่องแล้ว</h3>
+        <label>รหัสส่วนตัว<input id="joinCode" type="password" autocomplete="off" spellcheck="false" maxlength="50" placeholder="วางรหัสจากเครื่องเดิม" required></label>
+        <button id="join">เปิดผู้เล่นจากอีกเครื่อง</button>
+        <p id="joinStatus" role="status"></p>
+      </form>
+    </article>
+  </div>
+</section>
+</main>
+<footer>สร้างด้วยความรักให้วีวี่ ♡</footer>
+<script src="./config.js?v=4"></script>
+<script src="./sync.js?v=4"></script>
+<script src="./app.js?v=4"></script></body></html>

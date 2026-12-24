@@ -21,3 +21,38 @@
 @keyframes petted{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-2deg) scale(1.025)}75%{transform:rotate(2deg) scale(1.025)}}.heart{position:absolute;z-index:4;bottom:20%;font-size:26px;animation:rise 1.5s ease-out forwards;pointer-events:none}@keyframes rise{to{transform:translateY(-120px) scale(1.4);opacity:0}}.speech{margin-top:12px;background:#fff7ed;color:#795f78;border-radius:12px;text-align:center;padding:12px;font:500 13px Mali}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.stat{background:#ffffff18;border:1px solid #ffffff22;border-radius:12px;padding:10px;font-size:11px}.stat b{float:right;color:#ffe1a0}.bar{height:7px;background:#282344;border-radius:8px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#eaa5c0,#f4d18a)}.hint{font-size:11px;color:#f5e8f4;text-align:center}aside{display:grid;gap:13px;align-content:start}.panel,.paper{background:#fffaf6;border:1px solid #ecdee6;border-radius:18px;padding:16px;box-shadow:0 5px 18px #61455b0b}.panel h2{font:600 18px Mali;margin:0 0 12px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{min-height:65px}.actions button:last-child{grid-column:1/-1}label{display:block;font-size:12px;color:#896f85;margin:12px 0}input,textarea,select{width:100%;border:1px solid #e8dbe4;border-radius:10px;padding:11px;background:white;color:#57475b;font:13px Kanit;margin-top:5px}input[type=checkbox]{width:auto;margin-right:7px}input[type=range]{padding:0}.tab{display:none}.tab.active{display:block}.paper button{background:linear-gradient(100deg,#efb5ca,#f4d18d);width:100%;font-weight:600}.notice{font-size:11px;color:#9d8798;line-height:1.7}.letter{padding:13px 0;border-bottom:1px solid #eee3e9}.letter small{display:block;color:#9f8a9b;font-size:10px}.letter p{white-space:pre-wrap;line-height:1.8;font-size:13px;overflow-wrap:anywhere}footer{text-align:center;color:#ab98a8;font-size:11px;padding:25px}@media(max-width:850px){.columns{grid-template-columns:minmax(0,1fr)}.scene{height:380px}aside{grid-template-columns:1fr}}@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.brand{font-size:17px}nav{width:100%}nav button{flex:1;padding:9px 5px;font-size:11px}main{padding:16px 11px}.game{padding:11px}.scene{height:350px}.stats{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}}
 
 @media(prefers-reduced-motion:reduce){.portrait.petted,.heart{animation:none}}
+
+/* Player and mailbox controls */
+[hidden]{display:none!important}
+.profiles{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+.profiles .panel{padding:clamp(17px,3vw,28px);min-width:0}
+.profiles h2{font-size:21px}
+.profiles h3{font:600 17px Mali,sans-serif;margin:0 0 10px}
+.profiles p,.notice{font-size:14px;line-height:1.7;color:#755b75;margin:12px 0}
+.cloudPanel{background:linear-gradient(135deg,#fffafa,#fff6eb);border-color:#e8ccd9}
+.profiles .note{font-size:13px;margin:18px 0}
+.profiles .warning,#storageWarning{color:#893857;font-size:14px}
+#storageWarning{padding:12px;background:#ffe6ec;border-radius:10px}
+#syncStatus{display:inline-block;margin:0 0 6px;padding:6px 12px;color:#674870;border-radius:12px;background:#f4e6f0}
+#syncStatus[data-state=done]{color:#305942;background:#e3f3e7}
+#syncStatus[data-state=error],#joinStatus:not(:empty){color:#913048;background:#ffe3e7}
+.profiles .primary,#join{background:#774e77;color:white;border-color:#774e77}
+.profiles .primary:hover,#join:hover{background:#60365f}
+.buttonRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.inline{display:flex;align-items:flex-end;gap:9px;margin:16px 0}
+.inline label{flex:1;min-width:0;margin:0}
+.profiles button,.paper button{min-height:45px;font-size:14px}
+.profiles label,.paper label{font-size:14px;color:#684b67}
+input:not([type=range]):not([type=checkbox]),textarea,select{font-size:16px;padding:10px;min-width:0}
+#code{font:500 clamp(12px,2vw,15px) monospace;letter-spacing:0;padding:10px 5px}
+#joinForm{border-top:1px solid #e6d5dd;margin-top:22px;padding-top:22px}
+#joinStatus:empty,.notice:empty{display:none}
+#joinStatus{padding:8px 12px;border-radius:10px}
+button:disabled{opacity:.6;cursor:wait}
+.letter,.sub{overflow-wrap:anywhere}
+#letterList{max-height:650px;overflow:auto}
+.letter p{font-size:15px}
+.letter small{color:#775d72;font-size:12px}
+.sub{color:#816880}
+@media(max-width:800px){.profiles{grid-template-columns:minmax(0,1fr)}.cloudPanel{grid-row:1}}
+@media(max-width:600px){nav button{font-size:13px}#join,.profiles .primary{flex:1;width:100%}.inline button{padding:9px 11px}.buttonRow button{white-space:nowrap}}
